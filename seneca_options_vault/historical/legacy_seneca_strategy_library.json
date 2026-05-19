@@ -1,0 +1,74 @@
+{
+    "strategies": {
+        "ZEBRA": {
+            "name": "Zebra Spread (Zero Extrinsic Back Ratio)",
+            "setup": "2x Long Call ITM (Delta 0.80) + 1x Short Call ATM (Delta 0.50)",
+            "convexity": "Linear",
+            "ideal_env": {"iv": "Low", "trend": "Bullish"},
+            "logic": "Long 2 Call K_itm, Short 1 Call K_atm"
+        },
+        "BACKSPREAD_CALL": {
+            "name": "Call Backspread (Convex Sniper)",
+            "setup": "1x Short Call ATM + 2x Long Call OTM",
+            "convexity": "High Pos",
+            "ideal_env": {"iv": "Low/Increasing", "trend": "Strong Bullish/Volatile"},
+            "logic": "Short 1 Call K_atm, Long 2 Call K_otm"
+        },
+        "BACKSPREAD_PUT": {
+            "name": "Put Backspread (The Black Swan Hunter)",
+            "setup": "1x Short Put ATM + 2x Long Put OTM",
+            "convexity": "High Pos",
+            "ideal_env": {"iv": "Low/Increasing", "trend": "Strong Bearish/Panic"},
+            "logic": "Short 1 Put K_atm, Long 2 Put K_otm"
+        },
+        "RATIO_SPREAD_CALL": {
+            "name": "Call Ratio Spread (The Trench)",
+            "setup": "1x Long Call ATM + 2x Short Call OTM",
+            "convexity": "Negative/Income",
+            "ideal_env": {"iv": "High/Decreasing", "trend": "Neutral/Mild Bullish"},
+            "logic": "Long 1 Call K_atm, Short 2 Call K_otm"
+        },
+        "IRON_CONDOR": {
+            "name": "Iron Condor (The Harvester)",
+            "setup": "Long Put far OTM + Short Put OTM + Short Call OTM + Long Call far OTM",
+            "convexity": "Short Gamma",
+            "ideal_env": {"iv": "High", "trend": "Neutral"},
+            "logic": "Long Put K1, Short Put K2, Short Call K3, Long Call K4"
+        },
+        "JADE_LIZARD": {
+            "name": "Jade Lizard",
+            "setup": "Short Put OTM + Bear Call Spread (Short Call OTM + Long Call OTM)",
+            "convexity": "Short Put Dominant",
+            "ideal_env": {"iv": "High (Skew Put)", "trend": "Neutral/Bullish"},
+            "logic": "Short Put K1, Short Call K2, Long Call K3"
+        },
+        "DIAGONAL_PREDATOR": {
+            "name": "Diagonal Predator (Time ATM)",
+            "setup": "Long LEAPS Call ITM + Short Monthly Call OTM",
+            "convexity": "Time Arbitrage",
+            "ideal_env": {"iv": "Neutral", "trend": "Steady Bullish"},
+            "logic": "Long Call T_far, Short Call T_near"
+        },
+        "SYNTHETIC_LONG": {
+            "name": "Synthetic Long Stock",
+            "setup": "Long Call ATM + Short Put ATM",
+            "convexity": "Linear",
+            "ideal_env": {"iv": "Neutral", "trend": "Sovereign Bullish"},
+            "logic": "Long Call K, Short Put K"
+        },
+        "STRADDLE_LONG": {
+            "name": "Long Straddle (The Volatility Sniper)",
+            "setup": "Long Call ATM + Long Put ATM",
+            "convexity": "Extreme Pos",
+            "ideal_env": {"iv": "Low", "trend": "Imminent Breakout"},
+            "logic": "Long Call K, Long Put K"
+        },
+        "BUTTERFLY_BWB": {
+            "name": "Broken Wing Butterfly (BWB)",
+            "setup": "Long 1x Call K1, Short 2x Call K2, Long 1x Call K3 (Asymmetric)",
+            "convexity": "Income/Pinned",
+            "ideal_env": {"iv": "High", "trend": "Targeted Stagnation"},
+            "logic": "Long 1 K1, Short 2 K2, Long 1 K3"
+        }
+    }
+}
